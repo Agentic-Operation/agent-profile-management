@@ -44,6 +44,14 @@ skill IDs (`TMF-OASF <n>` / `TMF-GB1033 F-xxxx`), bidirectional companion pointe
 See [docs/guides/quickstart-author-a-profile.md](docs/guides/quickstart-author-a-profile.md) and the
 audience one-pager [01-define-your-agent](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/01-define-your-agent.md) in agent-standard-docs.
 
+## Trust model alignment
+
+Trust in Agentic Operations is a contextual, time-bounded, evidence-dependent and revocable decision — not a permanent property of an agent. This repository implements the **Authority and Delegation** and **Identity and Provenance** aspects of the [Agentic Operations Trust Model](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md): the Spec-443 profile is where the delegation assertion is declared — principal, scope, capabilities, autonomy classification, ODP-EL obligations and prohibitions, and impact radius. A declared capability establishes *potential* authority only; every consequential action still requires contextual trust evaluation. Binding invariants: **Explicit Accountability** and **Least Authority**.
+
+![The Agentic Operations Trust Model — delegation assertion](https://raw.githubusercontent.com/Agentic-Operation/.github/main/profile/assets/trust-model-figure-1.png)
+
+*The Agentic Operations Trust Model (source v1.0.0): the delegation assertion — the design-time and delegation-time contract. Org-level definition: the [trust model section of the organization profile](https://github.com/Agentic-Operation#the-agentic-operations-trust-model) · [AO-TM-001](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md).*
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Branch convention `vibe/<slug>-5a1ad6`, draft PRs.
