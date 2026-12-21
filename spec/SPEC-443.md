@@ -1,9 +1,12 @@
 # Spec-443 — AI Agent Profile (normative draft v1.0.0-alpha)
 
-**Status:** Draft. **Base:** TM Forum TMF443 AI Agent Profile Template v1.0.0 (alpha) — this document
-is TMF443 plus the extensions listed in `annexes/delta-vs-TMF443.md` (marked **[EXT]** below).
-**Authority precedence:** IG1412 prevails for the L1–L5 autonomy framework and the 8-component agent
-model; Spec-443 prevails for its own extensions.
+**Status:** Draft. **Base:** Agentic-Operation agent profile contract, re-based per AO-ATP-004 I-0
+(governing mapping `AO-ATP-004-I0-rebase-mapping.md`, decided 2026-12-21). **Provenance:** descends
+from the TMF443 v1.0.0 alpha — historical lineage only; no normative reference to it remains (see
+`annexes/MIGRATION-NOTE.md`). **Authority precedence:** [aocl](https://github.com/technehub-labs/aocl)
+prevails for the L1–L5 autonomy maturity (the `autonomy_assessment` block, OP-3); OpenDEA cardinal
+catalogs prevail for all business/system semantics referenced via `catalog_ref` blocks; Spec-443
+prevails for its own extensions (marked **[EXT]** below).
 
 A Spec-443 **profile** is the human-readable contract of one AI agent: what it is, what it may do,
 under what constraints. Machine companions: Spec-444 bootstrap (onboard) and Spec-445 card (source).
@@ -21,13 +24,18 @@ under what constraints. Machine companions: Spec-444 bootstrap (onboard) and Spe
   `integrity_wrapper{signature_type, issuer, transparency_log}` (mandatory in regulated environments).
   These MUST match the corresponding fields in the Spec-444 bootstrap and Spec-445 card byte-for-byte.
 - **Classification [M]** — six orthogonal axes:
-  - `autonomy_level`: L1–L5 (IG1412; L1 Operator … L5 Observer). Non-Agentic AI cannot exceed L2.
+  - `autonomy_level`: L1–L5 label (L1 Operator … L5 Observer), assessed through the `autonomy_assessment`
+    block — aocl vectors (goal decisioning / data veracity / feedback intelligence), `interaction_model`
+    ∈ HITL/HOTL/HOOTL, `assessment_ref`, and a `catalog_ref` to `aocl` (OP-3). Non-Agentic AI cannot
+    exceed L2.
   - `agency_class`: `Agentic AI` | `Non-Agentic AI`. Agentic AI requires active (non-stub) Learning,
     Reasoning & Decision-Making, and Planning modules in §3.1.
   - `intelligence_class`: `Simple Reflex | Model-Based Reflex | Goal-Based | Utility-Based | Learning | Utility-Based Learning`.
   - `automation_role`: `Worker Agent | Planner Agent | Orchestrator Agent` (Orchestrator requires §6.1 posture "Orchestrates").
   - `mobility`: `Static | Single-Environment | Cross-Environment`.
-  - `oda_relationship`: `Standalone | Agentified ODA Component | ODA-Adjacent`.
+  - `component_relationship`: `standalone | component-hosted | component-adjacent`, with
+    `executing_component_refs` (OpenDEA ISC/APC entity ids + `catalog_ref` to
+    `dea-catalog-application-components`) when not standalone (OP-5; replaces the former ODA-axis field).
 - **Companion artifacts [M]:** `spec444_bootstrap_ref`, `spec445_agent_card_ref` (URL or CID; TBD+date
   allowed at draft, required for GA). Pointers are bidirectional — a one-way pointer is non-conformant.
 
@@ -55,36 +63,49 @@ Primary Concern); 1.3 Business drivers (3–5 sentences, ≥1 external pressure)
 
 ## §2 Scope & Assumptions [M]
 
-2.1 In scope (4–10 responsibilities, each a specific action/state with eTOM L2/L3 mapping; cross-map to
-ODA Components if `oda_relationship = Agentified ODA Component`); 2.2 Out of scope (4–10 exclusions,
-each naming the alternative owner); 2.3 Assumptions (3–8, each testable: "Assumed: X. If violated: Y").
+2.1 In scope (4–10 responsibilities, each a specific action/state with a business-process reference
+(`processes:*` id + `catalog_ref` to `dea-catalog-business-processes`); cross-map to ISC/APC component
+records (`executing_component_refs`) if `component_relationship = component-hosted`); 2.2 Out of scope
+(4–10 exclusions, each naming the alternative owner); 2.3 Assumptions (3–8, each testable:
+"Assumed: X. If violated: Y").
 
 ## §3 Operational Architecture [M]
 
-3.1 Component decomposition — all 8 IG1412 §5.5 components addressed (Persona/Role mandatory; every
-"No" justified); **[EXT]** each Learning Module entry MUST reference the bound model in the Model
-Management Authority by `model_id` + `version` (see Spec-444 `model_bindings`); 3.2 sub-function
-coverage (IG1412 vocabulary; non-IG1412 sub-functions marked `EXTENSION` + one-sentence description);
-3.3 memory hierarchy (working / short-term / long-term / archival — technology, retention, latency per
-layer); 3.4 control flow & runtime (`execution_engine` named from open-agent-spec/wayflow/langgraph/
-crewai/autogen/custom; `logic_structure` ∈ DAG | State Machine | HTN | Other; trigger model; learning
-agents need feedback edges); 3.5 interface table (Interface | Dir | Counterparty | Protocol | Data
-contract; agent counterparties name the agent or its Spec-443 ref; TM Forum Open APIs cited with version).
+3.1 Component decomposition — addressed via agent-foundry pattern references
+([dea-catalog-agent-foundry](https://github.com/technehub-labs/dea-catalog-agent-foundry)) and ISF
+`parent_function` decomposition in `dea-catalog-system-functions` (OP-3); Persona/Role equivalent
+mandatory; every "No" justified; **[EXT]** each Learning Module entry MUST reference the bound model in
+the Model Management Authority by `model_id` + `version` (see Spec-444 `model_bindings`); 3.2 sub-function
+coverage (ISF/CAP vocabulary via `catalog_ref`; new sub-functions are proposed through the owning
+catalog's evidence-gated CR process rather than a separate extension namespace); 3.3 memory hierarchy
+(working / short-term / long-term / archival — technology, retention, latency per layer); 3.4 control
+flow & runtime (`execution_engine` named from open-agent-spec/wayflow/langgraph/crewai/autogen/custom;
+`logic_structure` ∈ DAG | State Machine | HTN | Other; trigger model; learning agents need feedback
+edges); 3.5 interface table (Interface | Dir | Counterparty | Protocol | Data contract; agent
+counterparties name the agent or its Spec-443 ref; integration interfaces referenced as OpenDEA IFI/ISS
+entity ids + `catalog_ref` with pinned catalog version).
 
 ## §4 Core Business Capabilities [M]
 
-4.1 Core tasks (3–10, single-sentence business outcomes, consistent with §2.1); 4.2 Skills bindings
-(table: Bound Core Task | Skill Name | Skill ID | Description | Source Taxonomy). Skill ID =
-`TMF-OASF <number>` | `TMF-GB1033 <id>` | `EXTENSION-<proposed-id>` — the TMF prefix is part of the ID
-(string-equality join with Spec-444 §2 and Spec-445 §5). Every core task has ≥1 skill; every skill is
-bound to exactly one core task; `source_taxonomy` ∈ OASF Skill Taxonomy | GB1033 Functional Framework |
-eTOM | TM Forum Custom | EXTENSION.
+4.1 Core tasks (3–10, single-sentence business outcomes, consistent with §2.1), each referenced as a
+business-process id (`processes:*` + `catalog_ref` to `dea-catalog-business-processes`); 4.2 Skills
+bindings (table: Bound Core Task | Skill Name | Skill ID | Description | catalog_ref). Skill ID = an
+OpenDEA entity id — `dea:information-system-function-*` for granular functions (ISF) or
+`capabilities:capability-*` for business capabilities (CAP) — carrying a `catalog_ref` block
+{catalog, pinned_version, entity_id, lifecycle_status, role} (string-equality join with Spec-444 §2 and
+Spec-445 §5; resolution and lifecycle enforced by the I-1 cross-catalog gate,
+`check_cross_catalog_refs.py`). Every core task has ≥1 skill; every skill is bound to exactly one core
+task. New skills are proposed through the owning catalog's evidence-gated CR process (no separate
+extension namespace); interim ids carry `lifecycle_status: planned|candidate` and are flagged non-active
+by the gate until admitted.
 
 ## §5 Data Ecosystem & Integration [M]
 
-5.1 Critical data inputs (Data Entity | Source system of record | Refresh cadence quantified | Quality
-SLA | SID ref); 5.2 Integration touchpoints (System | Interaction type ∈ Synchronous Request /
-Asynchronous Event / Batch / File Drop | Protocol | Open API ref | Failure mode); 5.3 Infrastructure
+5.1 Critical data inputs (Data Entity | Source system of record — data-product id + `catalog_ref` to
+`dea-catalog-data-products` | Refresh cadence quantified | Quality SLA — taken from the data product
+record | information-model/asset ref + `catalog_ref`); 5.2 Integration touchpoints (System |
+Interaction type ∈ Synchronous Request / Asynchronous Event / Batch / File Drop | Protocol |
+`integration_interface_ref` — IFI/ISS entity id + `catalog_ref` | Failure mode); 5.3 Infrastructure
 (scale QPS, latency P50/P95/P99, RTO/RPO with graceful-degradation vs hard-failure distinction,
 transport/storage security).
 
@@ -124,8 +145,9 @@ custom, `protocol_envelope`, `ontology_alignment`) — must be consistent with t
 
 ## §8 Security, Trust & Governance [M]
 
-8.1 Deontic constraints — ODP-EL tokens: embargoes (prohibited) + burdens (obligations); ≥1 of each at
-L3+; 8.2 Risk mapping (NIST AI RMF adversarial categories AI 100-1 / AI 100-3 / AAI00x or declared
+8.1 Deontic constraints — guardrail refs (`dea:guardrail-*` + `catalog_ref` to `dea-catalog-guardrails`,
+carrying enforcement maturity): embargoes (prohibited) + burdens (obligations); ≥1 of each at L3+;
+8.2 Risk mapping (NIST AI RMF adversarial categories AI 100-1 / AI 100-3 / AAI00x or declared
 extension; Risk ID | Description | Mitigation | Status); 8.3 Authentication (`auth_scheme` ∈ OAuth 2.0 /
 OIDC | mTLS | API Key | Custom); 8.4 Impact radius ∈ Low | Medium | High — High constrains autonomy
 (High at L1 is a structural inconsistency); justification names the specific irreversible effects.
@@ -134,9 +156,10 @@ OIDC | mTLS | API Key | Custom); 8.4 Impact radius ∈ Low | Medium | High — H
 
 9.1 Operational (Metric | Baseline | Target | Method | Cadence); 9.2 Learning — **[EXT]** each row
 references the evaluated model via `model_id` + `version` from the Model Management Authority (drift
-cadence feeds §10.4); named benchmarks cite version; MUI target named. A declared Learning Module
-without 9.2 rows is a structural inconsistency; 9.3 Business impact — each of the three executive
-summary outcomes appears exactly once, explicit cross-reference.
+cadence feeds §10.4); named benchmarks cite version; human-interaction target named via
+`autonomy_assessment.interaction_model` (HITL/HOTL/HOOTL, aocl). A declared Learning Module without 9.2
+rows is a structural inconsistency; 9.3 Business impact — each of the three executive summary outcomes
+appears exactly once, explicit cross-reference.
 
 ## §10 Deployment Considerations & Known Limitations [R] (§10.4 [M])
 
@@ -150,7 +173,9 @@ autonomy-certificate scope — `autonomyCaseRef` may differ per environment), `t
 
 ## Annexes
 
-- `annexes/delta-vs-TMF443.md` — every [EXT] mapped to its TMF443 origin section.
-- `annexes/cross-check-manifest.md` — mechanical joins to Spec-444 / Spec-445.
+- `annexes/MIGRATION-NOTE.md` — provenance note (TMF443 alpha lineage, historical only) + pointer to the
+  AO-ATP-004 I-0 re-base mapping; the former delta annex is retired.
+- `annexes/cross-check-manifest.md` — mechanical joins to Spec-444 / Spec-445 (C1–C20) plus catalog-reference
+  joins (C21–C24, enforced by the I-1 gate).
 - `annexes/self-check.md` — pre-submission checklist.
 - Worked example: `../examples/loyalty-agent/profile.md` (+ machine-readable `profile.json`).

@@ -1,13 +1,15 @@
 # agent-profile-management — Spec-443: AI Agent Profile
 
 **Spec-443** is the *define* contract of the agent triad: the human-readable profile that states what
-an AI agent is, what it may do, and under which constraints — classification (autonomy L1–L5, agency,
-role, mobility, ODA relationship), scope, architecture, capabilities (core tasks ↔ skills), data
-ecosystem, coordination/multi-agent behavior, UX, security & governance (ODP-EL deontic constraints,
-impact radius), metrics, and deployment considerations.
+an AI agent is, what it may do, and under which constraints — classification (autonomy L1–L5 with an
+`aocl` assessment block, agency, role, mobility, component relationship), scope, architecture,
+capabilities (core tasks ↔ skills as OpenDEA entity ids with `catalog_ref` blocks), data
+ecosystem, coordination/multi-agent behavior, UX, security & governance (guardrail-referenced deontic
+constraints, impact radius), metrics, and deployment considerations.
 
-- **Status:** Draft — `spec/SPEC-443.md` v1.0.0-alpha merged on `main` (PRs #1–#3); comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs). Successor of TM Forum **TMF443 v1.0.0** (alpha);
-  extensions are tracked in `spec/annexes/delta-vs-TMF44X.md`.
+- **Status:** Draft — `spec/SPEC-443.md` v1.0.0-alpha merged on `main` (PRs #1–#3), re-based per
+  AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
+  provenance note in `spec/annexes/MIGRATION-NOTE.md`; governing mapping `AO-ATP-004-I0-rebase-mapping.md` (agent-conformance, decided).
 - **License:** Apache-2.0
 
 ## The triad (sibling repos)
@@ -19,20 +21,20 @@ impact radius), metrics, and deployment considerations.
 | Source | Spec-445 | [`agent-discovery-card`](https://github.com/Agentic-Operation/agent-discovery-card) |
 
 Join keys across the triad: identity fields (`id`, `uuid`, `version`, `provider`, CID, `integrity_wrapper`),
-skill IDs (`TMF-OASF <n>` / `TMF-GB1033 F-xxxx`), bidirectional companion pointers — see the
+skill IDs (OpenDEA entity ids + `catalog_ref` blocks), bidirectional companion pointers — see the
 [triad overview](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/00-triad-overview.md) in agent-standard-docs.
 
 ## Repository map
 
 | Directory | Purpose |
 |---|---|
-| `spec/SPEC-443.md` | Normative Spec-443 v1.0.0-alpha + annexes (delta vs TMF443, cross-check manifest C1–C20, self-check) — **populated in Phase 1** |
+| `spec/SPEC-443.md` | Normative Spec-443 v1.0.0-alpha, I-0 re-based + annexes (migration note, cross-check manifest C1–C24, self-check) |
 | `schemas/` | Machine-readable profile schema + valid/invalid test vectors |
 | `examples/loyalty-agent/` | Worked example instance of this artifact |
-| `conformance-kit/` | Validators, test suites, CI templates, runtime integrity check |
+| `conformance-kit/` | Validators (I-0 re-based: `opendea_refs.py` + OpenDEA-only gates), test suites, CI templates, runtime integrity check |
 | `api/openapi/` | Profile publication & validation API |
 | `tools/cli/` | `spec443 lint/publish` CLI |
-| `integrations/` | Model authority refs, ODA/eTOM/SID mappings |
+| `integrations/` | Model authority refs, OpenDEA catalog mappings |
 | `user-tools/` | Authoring templates, SDK snippets |
 | `docs/communication/` | Pointer to the canonical comms pack in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs) |
 | `docs/guides/` | Task guides and quickstarts |
@@ -46,7 +48,7 @@ audience one-pager [01-define-your-agent](https://github.com/Agentic-Operation/a
 
 ## Trust model alignment
 
-Trust in Agentic Operations is a contextual, time-bounded, evidence-dependent and revocable decision — not a permanent property of an agent. This repository implements the **Authority and Delegation** and **Identity and Provenance** aspects of the [Agentic Operations Trust Model](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md): the Spec-443 profile is where the delegation assertion is declared — principal, scope, capabilities, autonomy classification, ODP-EL obligations and prohibitions, and impact radius. A declared capability establishes *potential* authority only; every consequential action still requires contextual trust evaluation. Binding invariants: **Explicit Accountability** and **Least Authority**.
+Trust in Agentic Operations is a contextual, time-bounded, evidence-dependent and revocable decision — not a permanent property of an agent. This repository implements the **Authority and Delegation** and **Identity and Provenance** aspects of the [Agentic Operations Trust Model](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md): the Spec-443 profile is where the delegation assertion is declared — principal, scope, capabilities, autonomy classification, guardrail-referenced obligations and prohibitions, and impact radius. A declared capability establishes *potential* authority only; every consequential action still requires contextual trust evaluation. Binding invariants: **Explicit Accountability** and **Least Authority**.
 
 ![The Agentic Operations Trust Model — delegation assertion](https://raw.githubusercontent.com/Agentic-Operation/.github/main/profile/assets/trust-model-figure-1.png)
 

@@ -35,15 +35,29 @@ def test_high_impact_at_l1_fails():
     assert r.returncode == 1 and "structural inconsistency" in r.stderr
 
 
-def test_bad_skill_id_fails():
+def test_legacy_shaped_skill_id_fails():
     doc = json.load(open(GOOD))
-    doc["skills"][0]["id"] = "OASF-3015"
+    doc["skills"][0]["id"] = "legacy-skill-3015"
     r = run(doc)
-    assert r.returncode == 1 and "bad skill id" in r.stderr
+    assert r.returncode == 1 and "not an OpenDEA entity id" in r.stderr
+
+
+def test_missing_catalog_ref_fails():
+    doc = json.load(open(GOOD))
+    del doc["skills"][0]["catalog_ref"]
+    r = run(doc)
+    assert r.returncode == 1 and "catalog_ref" in r.stderr
+
+
+def test_non_guardrail_deontic_token_fails():
+    doc = json.load(open(GOOD))
+    doc["security"]["deontic_embargoes"][0] = "plain-token"
+    r = run(doc)
+    assert r.returncode == 1 and "guardrail ref" in r.stderr
 
 
 def test_unbound_core_task_fails():
     doc = json.load(open(GOOD))
-    doc["core_tasks"].append("Orphan task")
+    doc["core_tasks"].append("processes:process-pr-operate-orphan0")
     r = run(doc)
     assert r.returncode == 1 and "no skill bound" in r.stderr
