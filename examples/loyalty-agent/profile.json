@@ -13,62 +13,124 @@
   "status": "Approved",
   "classification": {
     "autonomy_level": "L3",
+    "autonomy_assessment": {
+      "aocl_level": "L3",
+      "vectors": {
+        "goal_decisioning": "L3",
+        "data_veracity": "L3",
+        "feedback_intelligence": "L2"
+      },
+      "interaction_model": "HOTL",
+      "assessment_ref": "https://grc.example.com/aocl/assessments/loyalty-management-agent-v1",
+      "catalog_ref": {
+        "catalog": "aocl",
+        "pinned_version": "0.1.0",
+        "entity_id": "dea:autonomy-assessment-loyalty-management-agent-v1",
+        "lifecycle_status": "draft",
+        "role": "assessment"
+      }
+    },
     "agency_class": "Agentic AI",
     "intelligence_class": "Utility-Based Learning",
     "automation_role": "Worker Agent",
     "mobility": "Cross-Environment",
-    "oda_relationship": "ODA-Adjacent"
+    "component_relationship": "component-adjacent",
+    "executing_component_refs": [
+      "dea:information-system-component-customer-relationship-management-crm-system"
+    ]
   },
   "spec444_bootstrap_ref": "https://github.com/Agentic-Operation/agent-bootstrap-management/blob/main/examples/loyalty-agent/bootstrap.yaml",
   "spec445_agent_card_ref": "https://github.com/Agentic-Operation/agent-discovery-card/blob/main/examples/loyalty-agent/card.json",
   "core_tasks": [
-    "Member lifecycle orchestration",
-    "Real-time redemption validation",
-    "Tier management and status optimization",
-    "Churn risk intervention"
+    "processes:process-pr-improve-t6uvan",
+    "processes:process-pr-operate-bbe384",
+    "processes:process-pr-design-pxydu3",
+    "processes:process-pr-build-nygvw7"
   ],
   "skills": [
     {
-      "id": "TMF-OASF 3015",
+      "id": "dea:information-system-function-loyalty-lifecycle-enrolment",
       "name": "loyalty.lifecycle.enrolment",
-      "bound_core_task": "Member lifecycle orchestration",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-improve-t6uvan",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-lifecycle-enrolment",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-OASF 3016",
+      "id": "dea:information-system-function-loyalty-lifecycle-tier-progression",
       "name": "loyalty.lifecycle.tier_progression",
-      "bound_core_task": "Member lifecycle orchestration",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-improve-t6uvan",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-lifecycle-tier-progression",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-GB1033 F-1842",
+      "id": "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case",
       "name": "redemption.multi_currency.validate",
-      "bound_core_task": "Real-time redemption validation",
-      "source_taxonomy": "GB1033 Functional Framework"
+      "bound_core_task": "processes:process-pr-operate-bbe384",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-OASF 3020",
+      "id": "dea:information-system-function-loyalty-tier-grace-period",
       "name": "loyalty.tier.grace_period",
-      "bound_core_task": "Tier management and status optimization",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-design-pxydu3",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-tier-grace-period",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-OASF 3021",
+      "id": "dea:information-system-function-loyalty-tier-fast-track",
       "name": "loyalty.tier.fast_track",
-      "bound_core_task": "Tier management and status optimization",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-design-pxydu3",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-tier-fast-track",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-OASF 2046",
+      "id": "dea:information-system-function-loyalty-analytics-churn-scoring",
       "name": "analytics.predictive.churn_scoring",
-      "bound_core_task": "Churn risk intervention",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-build-nygvw7",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-analytics-churn-scoring",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     },
     {
-      "id": "TMF-OASF 2051",
+      "id": "dea:information-system-function-loyalty-campaign-winback-offer-selection",
       "name": "campaign.winback.offer_selection",
-      "bound_core_task": "Churn risk intervention",
-      "source_taxonomy": "OASF Skill Taxonomy"
+      "bound_core_task": "processes:process-pr-build-nygvw7",
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-campaign-winback-offer-selection",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      }
     }
   ],
   "components": {
@@ -120,14 +182,14 @@
     "auth_scheme": "OAuth 2.0 / OpenID Connect",
     "impact_radius": "Medium",
     "deontic_embargoes": [
-      "auto_finalize_payment(ALL_AI)",
-      "auto_issue_high_tier_upgrade(loyalty_agent)",
-      "auto_share_pii_with_external_brand_partner(loyalty_agent)"
+      "dea:guardrail-ac-3-1-restricted-access-to-privileged-functions-xf9qb9",
+      "dea:guardrail-ac-6-least-privilege-mmduts",
+      "dea:guardrail-ac-4-8-security-and-privacy-policy-filters-xmwgsc"
     ],
     "deontic_burdens": [
-      "provide_attribution_explanation(loyalty_agent)",
-      "log_all_tier_change_evaluations(loyalty_agent)",
-      "surface_low_confidence_indicator(loyalty_agent)"
+      "dea:guardrail-au-3-1-additional-audit-information-b6dxum",
+      "dea:guardrail-au-2-event-logging-wmdus9",
+      "dea:guardrail-ac-4-1-object-security-and-privacy-attributes-4ddf8d"
     ]
   },
   "executive_summary_outcomes": [
@@ -177,7 +239,7 @@
     {
       "environment": "stage",
       "prerequisite": "identity graph coverage >= 95%",
-      "verification": "Customer Management ODA Component readiness check"
+      "verification": "CRM system component readiness check (dea:information-system-component-customer-relationship-management-crm-system)"
     },
     {
       "environment": "prod",
