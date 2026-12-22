@@ -10,6 +10,11 @@ Spec-445 card
   version `1.0.0-stable`, Sigstore integrity wrapper — identical in all three artifacts (cross-check C1–C6).
 - **Classification:** L3 Consultant / Agentic AI / Utility-Based Learning / Worker Agent /
   Cross-Environment / ODA-Adjacent.
+- **Module activeness (§3.1):** Reasoning & Decision-Making active (`sub_functions`: churn_risk_assessment,
+  offer_utility_evaluation, consent_compliance_check); Planning active (`logic_structure: HTN`); Learning
+  Module [M-cond] active here because `intelligence_class` is Utility-Based Learning. A non-learning agent
+  (e.g. `intelligence_class: Utility-Based`) instead declares
+  `learning_module: {present: false, justification: "..."}` and omits §9.2 metrics.
 - **Executive summary:** shift from transactional point-tracking to predictive relationship
   management; three outcomes: retention +15–25%, revenue/member +8–12%, campaign setup −70% (§9.3 rows).
 - **Capabilities:** 4 core tasks, 7 skills (`TMF-OASF 3015/3016/3020/3021/2046/2051`, `TMF-GB1033 F-1842`).

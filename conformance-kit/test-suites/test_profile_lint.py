@@ -47,3 +47,46 @@ def test_unbound_core_task_fails():
     doc["core_tasks"].append("Orphan task")
     r = run(doc)
     assert r.returncode == 1 and "no skill bound" in r.stderr
+
+
+def _non_learning_agentic(doc):
+    doc["classification"]["intelligence_class"] = "Utility-Based"
+    doc["components"]["learning_module"] = {
+        "present": False,
+        "justification": "Static utility model; drift assessed quarterly via §10.4 maintenance plan",
+    }
+    doc.pop("learning_metrics", None)
+    return doc
+
+
+def test_agentic_non_learning_with_justification_passes():
+    r = run(_non_learning_agentic(json.load(open(GOOD))))
+    assert r.returncode == 0, r.stderr
+
+
+def test_agentic_missing_reasoning_module_fails():
+    doc = json.load(open(GOOD))
+    del doc["components"]["reasoning_module"]
+    r = run(doc)
+    assert r.returncode == 1 and "reasoning_module" in r.stderr
+
+
+def test_agentic_planning_stub_fails():
+    doc = json.load(open(GOOD))
+    doc["components"]["planning_module"] = {"present": True}
+    r = run(doc)
+    assert r.returncode == 1 and "planning_module" in r.stderr and "stub" in r.stderr
+
+
+def test_learning_module_mcond_required_for_learning_class():
+    doc = _non_learning_agentic(json.load(open(GOOD)))
+    doc["classification"]["intelligence_class"] = "Learning"
+    r = run(doc)
+    assert r.returncode == 1 and "[M-cond]" in r.stderr
+
+
+def test_absent_learning_module_without_justification_fails():
+    doc = _non_learning_agentic(json.load(open(GOOD)))
+    doc["components"]["learning_module"] = {"present": False}
+    r = run(doc)
+    assert r.returncode == 1 and "justification" in r.stderr

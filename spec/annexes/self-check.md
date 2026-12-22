@@ -4,7 +4,7 @@ Run `conformance-kit/validators/profile_lint.py` first — it automates most of 
 
 - [ ] Cover block complete; status accurate.
 - [ ] Identity & Integrity populated (id, uuid v4, version, provider, CID for production).
-- [ ] Classification: six axes present; Non-Agentic ⇒ ≤ L2; Agentic ⇒ Learning+Reasoning+Planning active in §3.1; Orchestrator role ⇒ §6.1 "Orchestrates".
+- [ ] Classification: six axes present; Non-Agentic ⇒ ≤ L2; Agentic ⇒ Reasoning+Planning active in §3.1, Learning Module [M-cond] (required for Learning/Utility-Based Learning `intelligence_class` or §9.2 metrics, else `present: false` + justification); Orchestrator role ⇒ §6.1 "Orchestrates".
 - [ ] Impact radius consistent with autonomy (High ⇒ L4/L5, not L1).
 - [ ] Companion refs declared (or TBD+date at draft) and bidirectional.
 - [ ] Executive summary: 150–250 words + exactly 3 outcomes, each mapped to a §9.3 row.

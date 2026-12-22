@@ -54,7 +54,9 @@
     "components": {
       "type": "object",
       "properties": {
-        "learning_module": {"type": "object", "properties": {"present": {"type": "boolean"}, "model_id": {"type": "string"}, "model_version": {"type": "string"}}}
+        "learning_module": {"type": "object", "properties": {"present": {"type": "boolean"}, "model_id": {"type": "string"}, "model_version": {"type": "string"}, "justification": {"type": "string"}}},
+        "reasoning_module": {"type": "object", "properties": {"present": {"type": "boolean"}, "sub_functions": {"type": "array", "items": {"type": "string"}}}},
+        "planning_module": {"type": "object", "properties": {"present": {"type": "boolean"}, "logic_structure": {"type": "string"}}}
       }
     },
     "coordination": {

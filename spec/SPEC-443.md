@@ -22,8 +22,11 @@ under what constraints. Machine companions: Spec-444 bootstrap (onboard) and Spe
   These MUST match the corresponding fields in the Spec-444 bootstrap and Spec-445 card byte-for-byte.
 - **Classification [M]** — six orthogonal axes:
   - `autonomy_level`: L1–L5 (IG1412; L1 Operator … L5 Observer). Non-Agentic AI cannot exceed L2.
-  - `agency_class`: `Agentic AI` | `Non-Agentic AI`. Agentic AI requires active (non-stub) Learning,
-    Reasoning & Decision-Making, and Planning modules in §3.1.
+  - `agency_class`: `Agentic AI` | `Non-Agentic AI`. Agentic AI requires active (non-stub)
+    Reasoning & Decision-Making and Planning modules in §3.1 [M]. The Learning Module is [M-cond]:
+    mandatory when `intelligence_class` ∈ {Learning, Utility-Based Learning} or §9.2 learning metrics
+    are declared; otherwise `present: false` is conformant with a non-empty §3.1 `justification`.
+    "Active (non-stub)" is defined mechanically in §3.1.
   - `intelligence_class`: `Simple Reflex | Model-Based Reflex | Goal-Based | Utility-Based | Learning | Utility-Based Learning`.
   - `automation_role`: `Worker Agent | Planner Agent | Orchestrator Agent` (Orchestrator requires §6.1 posture "Orchestrates").
   - `mobility`: `Static | Single-Environment | Cross-Environment`.
@@ -62,8 +65,13 @@ each naming the alternative owner); 2.3 Assumptions (3–8, each testable: "Assu
 ## §3 Operational Architecture [M]
 
 3.1 Component decomposition — all 8 IG1412 §5.5 components addressed (Persona/Role mandatory; every
-"No" justified); **[EXT]** each Learning Module entry MUST reference the bound model in the Model
-Management Authority by `model_id` + `version` (see Spec-444 `model_bindings`); 3.2 sub-function
+"No" justified). Module activeness ("active, non-stub") is mechanical: a module is active iff declared
+`present: true` AND carrying its evidence — Reasoning & Decision-Making: named `sub_functions` (§3.2);
+Planning: `logic_structure` (§3.4); Learning: §9.2 rows with `model_id` + `version`. For
+`agency_class: Agentic AI`, Reasoning & Decision-Making and Planning MUST be active [M]; the Learning
+Module is [M-cond] per Front Matter › Classification, and an absent Learning Module MUST carry a
+non-empty `justification`; **[EXT]** each Learning Module entry MUST reference the bound model in the
+Model Management Authority by `model_id` + `version` (see Spec-444 `model_bindings`); 3.2 sub-function
 coverage (IG1412 vocabulary; non-IG1412 sub-functions marked `EXTENSION` + one-sentence description);
 3.3 memory hierarchy (working / short-term / long-term / archival — technology, retention, latency per
 layer); 3.4 control flow & runtime (`execution_engine` named from open-agent-spec/wayflow/langgraph/

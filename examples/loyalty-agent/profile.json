@@ -72,6 +72,14 @@
     }
   ],
   "components": {
+    "reasoning_module": {
+      "present": true,
+      "sub_functions": ["churn_risk_assessment", "offer_utility_evaluation", "consent_compliance_check"]
+    },
+    "planning_module": {
+      "present": true,
+      "logic_structure": "HTN"
+    },
     "learning_module": {
       "present": true,
       "model_id": "churn-scorer",
