@@ -21,9 +21,9 @@ All capability/process/constraint references are OpenDEA entity ids with `catalo
   (member lifecycle orchestration), `processes:process-pr-operate-bbe384` (real-time redemption
   validation), `processes:process-pr-design-pxydu3` (tier management and status optimization),
   `processes:process-pr-build-nygvw7` (churn risk intervention / winback) — and 7 skills as ISF entity
-  ids with `catalog_ref` blocks (6 proposed loyalty records at `lifecycle_status: planned`, plus the
-  existing CRM entitlement-validation function for redemption validation). OP-6 ids are proposals for
-  owner confirmation in the spec PR.
+  ids with `catalog_ref` blocks (6 owner-admitted loyalty records at `lifecycle_status: planned`, plus the
+  existing CRM entitlement-validation function for redemption validation). All seven System Function
+  references use the consumer-approved v1.4 catalogue snapshot; planned lifecycle remains planning-only.
 - **Coordination:** participates in a hierarchy under `campaign-orchestrator-agent-v1` via A2A JSON-RPC;
   variables `DAILY_REDEMPTION_BUDGET`, `MEMBER_CONSENT_FLAG`; topology block in §6.4 ([EXT]).
 - **Security:** OAuth 2.0/OIDC; impact radius Medium; 3 embargo + 3 burden guardrail refs
