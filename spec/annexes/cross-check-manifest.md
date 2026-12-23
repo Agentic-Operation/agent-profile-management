@@ -32,6 +32,7 @@ catalog clone set.
 | C22 | — | — | — | no reference to retired/deprecated targets — XREF-002 |
 | C23 | — | — | — | production-bound artifacts must not reference planned/candidate targets — XREF-003 (`--strict`) |
 | C24 | — | — | — | catalog version pins must not drift — XREF-004 (`--expect-version`) |
+| C25 | `skills[*].catalog_ref` | `skill_bindings[*].catalog_ref` | `skills[*].catalog_ref` | complete reference block equality for each shared skill id, including catalog, pinned version, entity id, lifecycle status and role |
 
 Classification joins: `autonomy_level` label equal across artifacts; `autonomy_assessment` (aocl) and
 `component_relationship`/`executing_component_refs` resolved under C21–C24. Non-TMF protocol fields
