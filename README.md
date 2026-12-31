@@ -1,4 +1,5 @@
-# agent-profile-management — Spec-443: AI Agent Profile
+# AI Agent Profile Management: Spec-443
+## AI Agent Profile
 
 **Spec-443** is the *define* contract of the agent triad: the human-readable profile that states what
 an AI agent is, what it may do, and under which constraints — classification (autonomy L1–L5 with an
