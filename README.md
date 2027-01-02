@@ -13,6 +13,10 @@ constraints, impact radius), metrics, and deployment considerations.
   provenance note in `spec/annexes/MIGRATION-NOTE.md`; governing mapping `AO-ATP-004-I0-rebase-mapping.md` (agent-conformance, decided).
 - **License:** Apache-2.0
 
+
+
+Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent), identifier `ES:CONCEPT:ai-agent`. The canonical definition describes the agent entity; this specification defines this artifact about that agent. AI involvement does not by itself imply agentic behavior, autonomy, authorization, or permission to act.
+
 ## The triad (sibling repos)
 
 | Verb | Spec | Repo |
