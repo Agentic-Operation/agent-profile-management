@@ -13,14 +13,21 @@
   "status": "Approved",
   "classification": {
     "autonomy_level": "L3",
-    "autonomy_assessment": {
+    "agency_class": "Agentic AI",
+    "intelligence_class": "Utility-Based Learning",
+    "automation_role": "Worker Agent",
+    "mobility": "Cross-Environment",
+    "component_relationship": "component-adjacent",
+    "executing_component_refs": [
+      "dea:information-system-component-customer-relationship-management-crm-system"
+    ],
+    "aocl_assessment": {
       "aocl_level": "L3",
       "vectors": {
         "goal_decisioning": "L3",
         "data_veracity": "L3",
         "feedback_intelligence": "L2"
       },
-      "interaction_model": "HOTL",
       "assessment_ref": "https://grc.example.com/aocl/assessments/loyalty-management-agent-v1",
       "catalog_ref": {
         "catalog": "aocl",
@@ -30,14 +37,7 @@
         "role": "assessment"
       }
     },
-    "agency_class": "Agentic AI",
-    "intelligence_class": "Utility-Based Learning",
-    "automation_role": "Worker Agent",
-    "mobility": "Cross-Environment",
-    "component_relationship": "component-adjacent",
-    "executing_component_refs": [
-      "dea:information-system-component-customer-relationship-management-crm-system"
-    ]
+    "interaction_model": "HITL"
   },
   "spec444_bootstrap_ref": "https://github.com/Agentic-Operation/agent-bootstrap-management/blob/main/examples/loyalty-agent/bootstrap.yaml",
   "spec445_agent_card_ref": "https://github.com/Agentic-Operation/agent-discovery-card/blob/main/examples/loyalty-agent/card.json",
@@ -251,5 +251,6 @@
     "maintenance_plan": "Monthly model-drift assessment (rolling-30-day AUC, Brier); quarterly autonomy-certificate renewal; annual security review.",
     "autonomy_case_ref": "https://grc.example.com/autonomy-cases/loyalty-management-agent-v1",
     "last_updated": "2026-11-25T00:00:00Z"
-  }
+  },
+  "autonomy_profile_ref": "https://github.com/Enterprise-Semantics/ai-agent/blob/main/examples/autonomy-profile.yaml"
 }
