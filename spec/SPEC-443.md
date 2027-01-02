@@ -11,8 +11,6 @@ prevails for its own extensions (marked **[EXT]** below).
 A Spec-443 **profile** is the human-readable contract of one AI agent: what it is, what it may do,
 under what constraints. Machine companions: Spec-444 bootstrap (onboard) and Spec-445 card (source).
 
-
-
 Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
 identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
 this specification defines its artifact. AI involvement does not by itself
