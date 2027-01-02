@@ -13,7 +13,10 @@ under what constraints. Machine companions: Spec-444 bootstrap (onboard) and Spe
 
 
 
-Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent), identifier `ES:CONCEPT:ai-agent`. The canonical definition describes the agent entity; this specification defines this artifact about that agent. AI involvement does not by itself imply agentic behavior, autonomy, authorization, or permission to act.
+Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
+identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
+this specification defines its artifact. AI involvement does not by itself
+imply agentic behavior, autonomy, authorization, or permission to act.
 
 ## Front Matter
 
