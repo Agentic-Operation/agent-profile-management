@@ -1,4 +1,5 @@
 # AI Agent Profile Management: Spec-443
+
 ## AI Agent Profile
 
 **Spec-443** is the *define* contract of the agent triad: the human-readable profile that states what
@@ -12,8 +13,6 @@ constraints, impact radius), metrics, and deployment considerations.
   AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
   provenance note in `spec/annexes/MIGRATION-NOTE.md`; governing mapping `AO-ATP-004-I0-rebase-mapping.md` (agent-conformance, decided).
 - **License:** Apache-2.0
-
-
 
 Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
 identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
